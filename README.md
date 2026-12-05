@@ -1,99 +1,152 @@
-# SABHORA MART — Laravel E-Commerce Application
+# SABHORA MART 🛍️
+### Laravel 12 E-Commerce Application with Razorpay Payment Integration
 
-A modern e-commerce web application built with **Laravel 12**, featuring a customer shopping experience, order management dashboard, and Razorpay payment gateway integration.
+SABHORA MART is a full-stack e-commerce application built using Laravel 12. It demonstrates a complete shopping workflow, Razorpay Test Mode payment integration, server-side payment verification, and an admin order management dashboard.
 
-## Project Overview
-
-SABHORA MART is a portfolio project developed to demonstrate full-stack Laravel development and payment gateway integration. It includes a customer-facing storefront, shopping workflow, order processing, and an admin panel.
-
-## Features
+## ✨ Features
 
 ### Customer Storefront
-- Responsive e-commerce homepage
-- Product listing and product detail pages
-- Shopping cart and wishlist
-- Checkout with customer and delivery details
-- Cash on Delivery (COD) and online payment options
+- Responsive homepage and product sections
+- Product details
+- Shopping cart
+- Wishlist
+- Checkout and delivery details
+- Cash on Delivery and online payment options
 - Order confirmation page
 
 ### Razorpay Payment Integration
 - Razorpay Test Mode integration
-- Server-side order creation
-- Payment signature verification using HMAC SHA-256
-- Server-side payment status verification through Razorpay API
+- Server-side Razorpay order creation
+- Payment signature verification
+- Server-side payment status verification
 - Payment success and failure handling
 - Order payment status management
-- Validation of payment amount, currency, and associated order
 
 ### Admin Panel
-- Admin login and access protection
-- Dashboard with order and sales overview
-- Order listing and customer search
-- Order status filtering
+- Admin dashboard
+- Order management
+- Order search and filtering
 - Individual order details
 - Order status management
-- Unpaid online orders excluded from operational order management
+- Payment status visibility
 
-## Technology Stack
+## 🛠️ Technology Stack
 
-| Technology | Usage |
-|---|---|
-| PHP 8.2+ | Backend language |
-| Laravel 12 | Application framework |
-| MySQL / SQLite | Database options (SQLite configured by default) |
-| Blade | Server-rendered views |
-| JavaScript | Frontend interactions |
-| Tailwind CSS 4 | Styling |
-| Vite | Frontend asset build |
-| Razorpay SDK | Payment gateway integration |
+- **Backend:** PHP 8.2+, Laravel 12
+- **Frontend:** Blade, JavaScript, CSS
+- **Database:** SQLite
+- **Build Tool:** Vite
+- **Payment Gateway:** Razorpay
+- **Dependency Management:** Composer, npm
 
-## Application Screenshots
+---
 
-Screenshots will be added to this section.
+# 📸 Project Screenshots
 
-## Installation & Setup
+## 1. Storefront
+
+### Homepage
+
+![Home Page - Top](screenshots/01-Home-Top.png)
+
+![Home Page - Featured Products](screenshots/02-Home-Middle-Featured-Products.png)
+
+![Home Page - Footer](screenshots/03-Home-Bottom-Footer.png)
+
+### Product Details
+
+![Product Details](screenshots/04-Product-Details.png)
+
+### Wishlist
+
+![Wishlist](screenshots/05-Wishlist.png)
+
+### Shopping Cart
+
+![Shopping Cart](screenshots/06-Shopping-Cart.png)
+
+---
+
+## 2. Checkout & Payment
+
+### Checkout
+
+![Checkout - Top](screenshots/07-Checkout-Top.png)
+
+![Checkout - Bottom](screenshots/08-Checkout-Bottom.png)
+
+### Razorpay Test Mode
+
+![Razorpay Payment Options](screenshots/09-Razorpay-Test-Mode-Payment-Options.png)
+
+![Razorpay Payment Success](screenshots/10-Razorpay-Test-Mode-Payment-Success.png)
+
+### Order Confirmation
+
+![Order Success - Top](screenshots/11-Order-Success-Top.png)
+
+![Order Success - Bottom](screenshots/12-Order-Success-Bottom.png)
+
+---
+
+## 3. Admin Panel
+
+### Admin Dashboard
+
+![Admin Dashboard - Top](screenshots/13-Admin-Dashboard-Top.png)
+
+![Admin Dashboard - Bottom](screenshots/14-Admin-Dashboard-Bottom.png)
+
+### Order Management
+
+![Admin Orders](screenshots/15-Admin-Orders.png)
+
+### Order Details
+
+![Admin Order Details - Top](screenshots/16-Admin-Order-Details-Top.png)
+
+![Admin Order Details - Bottom](screenshots/17-Admin-Order-Details-Bottom.png)
+
+---
+
+## ⚙️ Installation & Setup
 
 ### Requirements
 - PHP 8.2 or higher
 - Composer
 - Node.js and npm
-- SQLite or MySQL
+- SQLite
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/NaveenSonkar13/sabhora-mart.git
 cd sabhora-mart
 ```
 
-### 2. Install PHP dependencies
+### 2. Install Dependencies
 
 ```bash
 composer install
+npm install
 ```
 
-### 3. Configure environment
+### 3. Configure Environment
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-On Windows Command Prompt, you can use:
+On Windows Command Prompt:
 
 ```cmd
 copy .env.example .env
 ```
 
-### 4. Configure the database
+### 4. Configure Database
 
-The project is configured to use SQLite by default.
-
-Create the SQLite database file if it does not exist:
-
-```bash
-touch database/database.sqlite
-```
+Create the SQLite database file if it does not exist.
 
 On Windows PowerShell:
 
@@ -107,86 +160,54 @@ Run migrations:
 php artisan migrate
 ```
 
-### 5. Configure Razorpay
+### 5. Configure Razorpay Test Mode
 
-Add your Razorpay **Test Mode** credentials to the `.env` file:
+Add your Razorpay Test Mode credentials to `.env`:
 
 ```env
 RAZORPAY_KEY_ID=your_test_key_id
 RAZORPAY_KEY_SECRET=your_test_key_secret
 ```
 
-Never commit your actual API credentials or `.env` file to GitHub.
+Never commit your actual `.env` file or payment gateway secrets.
 
-### 6. Install frontend dependencies
+### 6. Build Frontend Assets
 
 ```bash
-npm install
 npm run build
 ```
 
-### 7. Start the application
+### 7. Run the Application
 
 ```bash
 php artisan serve
 ```
 
-Open the local URL shown in your terminal, usually:
+Open:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## Payment Flow
+---
 
-1. Customer adds products to the cart and proceeds to checkout.
-2. Customer selects online payment.
-3. Laravel validates the checkout details and calculates the order total using the server-side product catalogue.
-4. The application creates an order and a corresponding Razorpay order.
-5. Razorpay Checkout handles the payment.
-6. Laravel verifies the payment signature on the server.
-7. The application fetches payment details from Razorpay and checks the order, amount, currency, and captured status.
-8. The order is marked as paid only after successful verification.
+## 🔐 Payment Security
 
-## Project Structure
+The payment workflow includes:
+- Server-side Razorpay order creation
+- Server-side payment signature verification
+- Payment verification against the associated order
+- Payment status validation before marking an order as paid
 
-```text
-sabhora-mart/
-├── app/
-│   ├── Http/Controllers/
-│   │   ├── Admin/
-│   │   └── CheckoutController.php
-│   └── Models/
-├── config/
-│   └── products.php
-├── database/
-│   └── migrations/
-├── public/
-│   └── images/
-├── resources/
-│   └── views/
-│       ├── admin/
-│       └── products/
-├── routes/
-│   └── web.php
-└── .env.example
-```
+Razorpay Test Mode is used for demonstration. No real payments are processed.
 
-## Security Notes
-
-- Razorpay credentials must be stored in environment variables.
-- Payment signatures are verified server-side.
-- Payment details are checked against the saved order.
-- Online orders are marked paid only after Razorpay confirms a captured payment.
-- Admin routes are protected by admin middleware.
-
-## Project Status
+## 📌 Project Status
 
 **Portfolio MVP — Razorpay Test Mode**
 
-This project focuses on demonstrating Laravel application development, checkout workflows, order management, and secure payment gateway integration.
+This project demonstrates practical Laravel development, e-commerce workflows, order management, and payment gateway integration.
 
-## Developer
+## 👨‍💻 Developer
 
 **Naveen Sonkar**
 
@@ -194,6 +215,8 @@ Full-Stack Laravel Developer | PHP | JavaScript | MySQL | Razorpay
 
 GitHub: [NaveenSonkar13](https://github.com/NaveenSonkar13)
 
+**Repository:** [SABHORA MART](https://github.com/NaveenSonkar13/sabhora-mart)
+
 ---
 
-*Built as a practical portfolio project to demonstrate full-stack Laravel development and payment gateway integration.*
+*Developed as a practical portfolio project to demonstrate full-stack Laravel development and Razorpay payment gateway integration.*
