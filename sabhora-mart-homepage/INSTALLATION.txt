@@ -1,0 +1,50 @@
+SABHORA MART — Homepage frontend
+================================
+
+This package contains a polished Blade + Vite + Tailwind-v4 homepage for the existing Laravel project.
+It replaces only the welcome page and frontend stylesheet/script. It does not modify routes, controllers,
+models, migrations, Composer dependencies, Razorpay credentials, or the database.
+
+FILES TO COPY INTO THE EXISTING PROJECT
+---------------------------------------
+resources/views/welcome.blade.php  -> resources/views/welcome.blade.php
+resources/css/app.css              -> resources/css/app.css
+resources/js/app.js                -> resources/js/app.js
+public/images/*                    -> public/images/ (create this folder if missing)
+
+INSTALL USING WINDOWS FILE EXPLORER
+-----------------------------------
+1. Extract this ZIP somewhere convenient.
+2. Open the extracted sabhora-mart-homepage folder.
+3. Copy its resources and public folders into:
+   C:\Users\King\Desktop\Ecom\sabhora-mart
+4. When Windows asks to replace welcome.blade.php, app.css and app.js, choose Replace.
+5. Allow the images folder to merge. Do not replace or delete any other project files.
+
+THEN IN CMD (PROJECT FOLDER)
+----------------------------
+If npm run dev is already running in another CMD window, leave it open.
+Open a second CMD window and run:
+
+    cd /d C:\Users\King\Desktop\Ecom\sabhora-mart
+    npm run build
+
+Then open or refresh:
+
+    http://127.0.0.1:8000
+
+FUNCTIONALITY INCLUDED
+----------------------
+- Responsive desktop / tablet / mobile shopping homepage
+- Search across the sample products
+- Product category filters
+- Add-to-cart demo counter and confirmation toast
+- Wishlist toggles and counter
+- Hero banner slide text/dots/arrows
+- Newsletter demo confirmation
+
+IMPORTANT
+---------
+Cart, wishlist, account and newsletter interactions are frontend demonstrations only.
+They are not connected to database or payment processing yet. Razorpay integration will be added
+in a later phase. Keep your .env file private and never commit real API secrets to GitHub.
