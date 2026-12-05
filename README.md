@@ -1,59 +1,199 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SABHORA MART — Laravel E-Commerce Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A modern e-commerce web application built with **Laravel 12**, featuring a customer shopping experience, order management dashboard, and Razorpay payment gateway integration.
 
-## About Laravel
+## Project Overview
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+SABHORA MART is a portfolio project developed to demonstrate full-stack Laravel development and payment gateway integration. It includes a customer-facing storefront, shopping workflow, order processing, and an admin panel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Customer Storefront
+- Responsive e-commerce homepage
+- Product listing and product detail pages
+- Shopping cart and wishlist
+- Checkout with customer and delivery details
+- Cash on Delivery (COD) and online payment options
+- Order confirmation page
 
-## Learning Laravel
+### Razorpay Payment Integration
+- Razorpay Test Mode integration
+- Server-side order creation
+- Payment signature verification using HMAC SHA-256
+- Server-side payment status verification through Razorpay API
+- Payment success and failure handling
+- Order payment status management
+- Validation of payment amount, currency, and associated order
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Admin Panel
+- Admin login and access protection
+- Dashboard with order and sales overview
+- Order listing and customer search
+- Order status filtering
+- Individual order details
+- Order status management
+- Unpaid online orders excluded from operational order management
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Technology Stack
 
-## Laravel Sponsors
+| Technology | Usage |
+|---|---|
+| PHP 8.2+ | Backend language |
+| Laravel 12 | Application framework |
+| MySQL / SQLite | Database options (SQLite configured by default) |
+| Blade | Server-rendered views |
+| JavaScript | Frontend interactions |
+| Tailwind CSS 4 | Styling |
+| Vite | Frontend asset build |
+| Razorpay SDK | Payment gateway integration |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Application Screenshots
 
-### Premium Partners
+Screenshots will be added to this section.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Installation & Setup
 
-## Contributing
+### Requirements
+- PHP 8.2 or higher
+- Composer
+- Node.js and npm
+- SQLite or MySQL
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone the repository
 
-## Code of Conduct
+```bash
+git clone https://github.com/NaveenSonkar13/sabhora-mart.git
+cd sabhora-mart
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Install PHP dependencies
 
-## Security Vulnerabilities
+```bash
+composer install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Configure environment
 
-## License
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+On Windows Command Prompt, you can use:
+
+```cmd
+copy .env.example .env
+```
+
+### 4. Configure the database
+
+The project is configured to use SQLite by default.
+
+Create the SQLite database file if it does not exist:
+
+```bash
+touch database/database.sqlite
+```
+
+On Windows PowerShell:
+
+```powershell
+New-Item database/database.sqlite -ItemType File
+```
+
+Run migrations:
+
+```bash
+php artisan migrate
+```
+
+### 5. Configure Razorpay
+
+Add your Razorpay **Test Mode** credentials to the `.env` file:
+
+```env
+RAZORPAY_KEY_ID=your_test_key_id
+RAZORPAY_KEY_SECRET=your_test_key_secret
+```
+
+Never commit your actual API credentials or `.env` file to GitHub.
+
+### 6. Install frontend dependencies
+
+```bash
+npm install
+npm run build
+```
+
+### 7. Start the application
+
+```bash
+php artisan serve
+```
+
+Open the local URL shown in your terminal, usually:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Payment Flow
+
+1. Customer adds products to the cart and proceeds to checkout.
+2. Customer selects online payment.
+3. Laravel validates the checkout details and calculates the order total using the server-side product catalogue.
+4. The application creates an order and a corresponding Razorpay order.
+5. Razorpay Checkout handles the payment.
+6. Laravel verifies the payment signature on the server.
+7. The application fetches payment details from Razorpay and checks the order, amount, currency, and captured status.
+8. The order is marked as paid only after successful verification.
+
+## Project Structure
+
+```text
+sabhora-mart/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── Admin/
+│   │   └── CheckoutController.php
+│   └── Models/
+├── config/
+│   └── products.php
+├── database/
+│   └── migrations/
+├── public/
+│   └── images/
+├── resources/
+│   └── views/
+│       ├── admin/
+│       └── products/
+├── routes/
+│   └── web.php
+└── .env.example
+```
+
+## Security Notes
+
+- Razorpay credentials must be stored in environment variables.
+- Payment signatures are verified server-side.
+- Payment details are checked against the saved order.
+- Online orders are marked paid only after Razorpay confirms a captured payment.
+- Admin routes are protected by admin middleware.
+
+## Project Status
+
+**Portfolio MVP — Razorpay Test Mode**
+
+This project focuses on demonstrating Laravel application development, checkout workflows, order management, and secure payment gateway integration.
+
+## Developer
+
+**Naveen Sonkar**
+
+Full-Stack Laravel Developer | PHP | JavaScript | MySQL | Razorpay
+
+GitHub: [NaveenSonkar13](https://github.com/NaveenSonkar13)
+
+---
+
+*Built as a practical portfolio project to demonstrate full-stack Laravel development and payment gateway integration.*
