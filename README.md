@@ -33,6 +33,10 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 - Payment status visibility
 - Custom AdminSeeder for administrator account creation
 
+### 📦 Sample Product Data
+- 8 sample products are loaded from `config/products.php`.
+- This MVP does not include product management in the admin panel.
+
 ## 🛠️ Technology Stack
 
 | Technology | Usage |
