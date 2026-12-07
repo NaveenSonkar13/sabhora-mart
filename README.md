@@ -1,11 +1,12 @@
 # SABHORA MART 🛍️
+
 ### Laravel 12 E-Commerce Application with Razorpay Payment Integration
 
 SABHORA MART is a full-stack e-commerce application built using Laravel 12. It demonstrates a complete shopping workflow, Razorpay Test Mode payment integration, server-side payment verification, and an admin order management dashboard.
 
 ## ✨ Features
 
-### Customer Storefront
+### 🛍️ Customer Storefront
 - Responsive homepage and product sections
 - Product details
 - Shopping cart
@@ -14,7 +15,7 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 - Cash on Delivery and online payment options
 - Order confirmation page
 
-### Razorpay Payment Integration
+### 💳 Razorpay Payment Integration
 - Razorpay Test Mode integration
 - Server-side Razorpay order creation
 - Payment signature verification
@@ -22,7 +23,7 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 - Payment success and failure handling
 - Order payment status management
 
-### Admin Panel
+### 🔐 Admin Panel
 - Dedicated admin login
 - Admin dashboard
 - Order management
@@ -30,21 +31,28 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 - Individual order details
 - Order status management
 - Payment status visibility
+- Custom AdminSeeder for administrator account creation
 
 ## 🛠️ Technology Stack
 
-- **Backend:** PHP 8.2+, Laravel 12
-- **Frontend:** Blade, JavaScript, CSS
-- **Database:** SQLite
-- **Build Tool:** Vite
-- **Payment Gateway:** Razorpay
-- **Dependency Management:** Composer, npm
+| Technology | Usage |
+|---|---|
+| PHP 8.2+ | Backend Language |
+| Laravel 12 | PHP Framework |
+| Blade | Frontend Templating |
+| JavaScript | Frontend Interactivity |
+| CSS | Styling |
+| SQLite | Database |
+| Vite | Asset Build Tool |
+| Razorpay | Payment Gateway |
+| Composer | PHP Dependency Management |
+| npm | JavaScript Dependency Management |
 
 ---
 
 # 📸 Project Screenshots
 
-## 1. Storefront
+## 1. Customer Storefront
 
 ### Homepage
 
@@ -141,15 +149,22 @@ npm install
 
 ### 3. Configure Environment
 
+Copy the example environment file:
+
 ```bash
 cp .env.example .env
-php artisan key:generate
 ```
 
 On Windows Command Prompt:
 
 ```cmd
 copy .env.example .env
+```
+
+Generate the application key:
+
+```bash
+php artisan key:generate
 ```
 
 ### 4. Configure Database
@@ -162,7 +177,7 @@ On Windows PowerShell:
 New-Item database/database.sqlite -ItemType File
 ```
 
-Run migrations:
+Run database migrations:
 
 ```bash
 php artisan migrate
@@ -179,19 +194,35 @@ RAZORPAY_KEY_SECRET=your_test_key_secret
 
 Never commit your actual `.env` file or payment gateway secrets.
 
-### 6. Build Frontend Assets
+### 6. Configure Admin Account
+
+Add your administrator details to your local `.env` file:
+
+```env
+ADMIN_NAME="SABHORA MART Admin"
+ADMIN_EMAIL=your-admin-email@example.com
+ADMIN_PASSWORD=your-strong-password
+```
+
+Create the administrator account:
+
+```bash
+php artisan db:seed --class=AdminSeeder
+```
+
+### 7. Build Frontend Assets
 
 ```bash
 npm run build
 ```
 
-### 7. Run the Application
+### 8. Run the Application
 
 ```bash
 php artisan serve
 ```
 
-Open:
+Open the application:
 
 ```text
 http://127.0.0.1:8000
@@ -201,7 +232,7 @@ http://127.0.0.1:8000
 
 ## 🔐 Admin Login & Access
 
-The application includes a dedicated administration login page.
+The application includes a dedicated administrator login page and a custom `AdminSeeder` for creating administrator accounts.
 
 **Admin Login URL:**
 
@@ -209,9 +240,9 @@ The application includes a dedicated administration login page.
 http://127.0.0.1:8000/admin/login
 ```
 
-Sign in using valid administrator credentials configured in the local database.
+Sign in using the administrator email and password configured in your local `.env` file.
 
-Admin credentials are not published in this repository. Configure or create an authorized admin account locally before accessing the dashboard.
+**Note:** Admin credentials are not included in this repository. Never commit your actual `.env` file or administrator credentials to GitHub.
 
 ---
 
@@ -226,11 +257,32 @@ The payment workflow includes:
 
 Razorpay Test Mode is used for demonstration. No real payments are processed.
 
+---
+
 ## 📌 Project Status
 
 **Portfolio MVP — Razorpay Test Mode**
 
 This project demonstrates practical Laravel development, e-commerce workflows, order management, and payment gateway integration.
+
+---
+
+## ⚖️ Copyright & Usage Terms
+
+**© 2026 Naveen Sonkar. All Rights Reserved.**
+
+The source code, design, UI components, and project implementation of SABHORA MART are protected by copyright.
+
+- You may view this repository for learning, reference, and evaluation purposes.
+- Copying, modifying, redistributing, or reusing any part of the source code in personal or commercial projects requires prior written permission from the author.
+- You may not republish this project or claim its source code as your own.
+- Unauthorized commercial use or redistribution is not permitted.
+
+For permission or licensing inquiries, please contact the repository owner through GitHub.
+
+**Note:** Public visibility of this repository does not grant permission to reuse its source code.
+
+---
 
 ## 👨‍💻 Developer
 
