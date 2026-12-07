@@ -104,7 +104,7 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 
 **Admin Login URL:** `/admin/login`
 
-![Admin Login](screenshots/18-Admin-Login.png.png)
+![Admin Login](screenshots/18-Admin-Login.png)
 
 ### Admin Dashboard
 
