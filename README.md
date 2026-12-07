@@ -246,7 +246,7 @@ Sign in using the administrator email and password configured in your local `.en
 
 ---
 
-## 🔐 Payment Security
+## 💳 Payment Security
 
 The payment workflow includes:
 
@@ -271,8 +271,7 @@ This project demonstrates practical Laravel development, e-commerce workflows, o
 
 © 2026 Naveen Sonkar. All rights reserved.
 
-This repository is public for viewing and evaluation purposes.
-Reuse of the source code requires prior written permission from the author.
+This repository is public for viewing and evaluation purposes. Reuse of the source code requires prior written permission from the author.
 
 ---
 
