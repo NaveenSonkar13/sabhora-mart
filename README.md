@@ -23,6 +23,7 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 - Order payment status management
 
 ### Admin Panel
+- Dedicated admin login
 - Admin dashboard
 - Order management
 - Order search and filtering
@@ -91,6 +92,12 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 
 ## 3. Admin Panel
 
+### Admin Login
+
+**Admin Login URL:** `/admin/login`
+
+![Admin Login](screenshots/18-Admin-Login.png.png)
+
 ### Admin Dashboard
 
 ![Admin Dashboard - Top](screenshots/13-Admin-Dashboard-Top.png)
@@ -112,6 +119,7 @@ SABHORA MART is a full-stack e-commerce application built using Laravel 12. It d
 ## ⚙️ Installation & Setup
 
 ### Requirements
+
 - PHP 8.2 or higher
 - Composer
 - Node.js and npm
@@ -191,9 +199,26 @@ http://127.0.0.1:8000
 
 ---
 
+## 🔐 Admin Login & Access
+
+The application includes a dedicated administration login page.
+
+**Admin Login URL:**
+
+```text
+http://127.0.0.1:8000/admin/login
+```
+
+Sign in using valid administrator credentials configured in the local database.
+
+Admin credentials are not published in this repository. Configure or create an authorized admin account locally before accessing the dashboard.
+
+---
+
 ## 🔐 Payment Security
 
 The payment workflow includes:
+
 - Server-side Razorpay order creation
 - Server-side payment signature verification
 - Payment verification against the associated order
