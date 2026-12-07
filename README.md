@@ -267,20 +267,12 @@ This project demonstrates practical Laravel development, e-commerce workflows, o
 
 ---
 
-## ⚖️ Copyright & Usage Terms
+## ⚖️ Copyright
 
-**© 2026 Naveen Sonkar. All Rights Reserved.**
+© 2026 Naveen Sonkar. All rights reserved.
 
-The source code, design, UI components, and project implementation of SABHORA MART are protected by copyright.
-
-- You may view this repository for learning, reference, and evaluation purposes.
-- Copying, modifying, redistributing, or reusing any part of the source code in personal or commercial projects requires prior written permission from the author.
-- You may not republish this project or claim its source code as your own.
-- Unauthorized commercial use or redistribution is not permitted.
-
-For permission or licensing inquiries, please contact the repository owner through GitHub.
-
-**Note:** Public visibility of this repository does not grant permission to reuse its source code.
+This repository is public for viewing and evaluation purposes.
+Reuse of the source code requires prior written permission from the author.
 
 ---
 
